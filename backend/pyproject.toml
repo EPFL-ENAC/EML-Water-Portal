@@ -24,7 +24,9 @@ redis = "^6.0.0"
 influxdb-client = "^1.47.0"
 python-multipart = ">=0.0.30"
 enacit4r-files = {git = "https://github.com/EPFL-ENAC/enacit4r-files", rev = "1.5.0"}
-# api/services/measures.py imports pkg_resources: setuptools 82 removes it.
+# api/services/measures.py imports pkg_resources. 80.10.2 vendors the fixed
+# jaraco.context and wheel. Below 81: the smallest bump, before the removal
+# of pkg_resources in 82.
 setuptools = ">=80.10.2,<81"
 eml-urban-hydro-model = {git = "https://github.com/EPFL-ENAC/EML-urban-hydro-model.git", rev = "v0.1.4"}
 
