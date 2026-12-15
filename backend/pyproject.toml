@@ -7,22 +7,25 @@ readme = "README.md"
 packages = [{include = "api"}]
 
 [tool.poetry.dependencies]
-python = "^3.10"
-fastapi = "^0.115.4"
+python = "^3.11"
+fastapi = ">=0.135.0"
 pyproj = "^3.6.1"
 requests = "^2.32.3"
 pydantic-settings = "^2.4.0"
 dynaconf = "^3.2.6"
-pillow = "^11.0.0"
-aiobotocore = "^2.13.3"
-timezonefinder = "^6.5.2"
+pillow = "^13.0.0"
+timezonefinder = "^8.1.0"
 pandas = "^2.2.2"
 openpyxl = "^3.1.5"
 fastapi-cache2 = "^0.2.2"
-redis = "^5.1.1"
+# fastapi-cache2 imports starlette.templating: starlette 1.x needs jinja2 for it.
+jinja2 = "^3.1.6"
+redis = "^6.0.0"
 influxdb-client = "^1.47.0"
-python-multipart = "^0.0.17"
-enacit4r-files = {git = "https://github.com/EPFL-ENAC/enacit4r-files", rev = "0.4.0"}
+python-multipart = ">=0.0.30"
+enacit4r-files = {git = "https://github.com/EPFL-ENAC/enacit4r-files", rev = "1.5.0"}
+# api/services/measures.py imports pkg_resources: setuptools 82 removes it.
+setuptools = ">=80.10.2,<81"
 eml-urban-hydro-model = {git = "https://github.com/EPFL-ENAC/EML-urban-hydro-model.git", rev = "v0.1.4"}
 
 
