@@ -464,10 +464,12 @@ function buildOptions() {
 }
 
 function updateOptions() {
-  if (!chart.value) {
+  // vue-echarts 8 ignores the component's setOption unless manual-update is on: patch the echarts instance.
+  const instance = chart.value?.chart;
+  if (!instance) {
     return;
   }
-  chart.value.setOption({
+  instance.setOption({
     series: [...makeSensorsSeries(), ...makeScenariiSeries()],
   }, { notMerge: false, replaceMerge: ['series'] }); // Preserve current zoom range
 }
