@@ -83,14 +83,14 @@
 </template>
 
 <script setup lang="ts">
-import TimeseriesChart from 'src/components/charts/TimeseriesChart.vue';
-import MeasuresToolbar from 'src/components/MeasuresToolbar.vue';
-import MeasuresSidebar from 'src/components/MeasuresSidebar.vue';
-import type { Settings } from 'src/stores/settings';
+import TimeseriesChart from '@/components/charts/TimeseriesChart.vue';
+import MeasuresToolbar from '@/components/MeasuresToolbar.vue';
+import MeasuresSidebar from '@/components/MeasuresSidebar.vue';
+import type { Settings } from '@/stores/settings';
 import {
   MeasureOptions,
-} from 'src/utils/options';
-import type { Scenario } from 'src/stores/scenarii';
+} from '@/utils/options';
+import type { Scenario } from '@/stores/scenarii';
 
 const { t } = useI18n();
 const settingsStore = useSettingsStore();

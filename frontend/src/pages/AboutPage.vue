@@ -8,5 +8,5 @@
 </template>
 
 <script setup lang="ts">
-import AboutMd from 'src/assets/about.md';
+import AboutMd from '@/assets/about.md';
 </script>

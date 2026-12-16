@@ -28,8 +28,8 @@
 
 <script setup lang="ts">
 import { useQuasar } from 'quasar';
-import ScenarioPanel from 'src/components/modelling/ScenarioPanel.vue';
-import type { Scenario } from 'src/stores/scenarii';
+import ScenarioPanel from '@/components/modelling/ScenarioPanel.vue';
+import type { Scenario } from '@/stores/scenarii';
 
 interface Props {
   modelValue: boolean;

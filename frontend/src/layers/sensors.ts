@@ -6,10 +6,10 @@ import type {
   GeoJsonProperties,
   Geometry,
 } from 'geojson';
-import { LayerManager, type FeatureSelectionCallback } from 'src/layers/models';
-import { fileStoreUrl } from 'src/boot/api';
-import type { State } from 'src/layers/models';
-import { SensorSpecs } from 'src/utils/options';
+import { LayerManager, type FeatureSelectionCallback } from '@/layers/models';
+import { fileStoreUrl } from '@/boot/api';
+import type { State } from '@/layers/models';
+import { SensorSpecs } from '@/utils/options';
 
 const GEOJSON_URL = `${fileStoreUrl}/geojson/sensors.geojson`;
 
@@ -140,6 +140,6 @@ export class SensorsLayerManager extends LayerManager {
       ...this.data,
       features: updatedFeatures,
     } as GeoJSON;
-    (map.getSource(this.getId()) as GeoJSONSource).setData(updatedData);
+    void (map.getSource(this.getId()) as GeoJSONSource).setData(updatedData);
   }
 }

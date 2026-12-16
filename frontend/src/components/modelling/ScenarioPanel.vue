@@ -111,8 +111,8 @@
 </template>
 
 <script setup lang="ts">
-import { type Scenario, colors } from 'src/stores/scenarii';
-import { VegetationIcons } from 'src/utils/icons';
+import { type Scenario, colors } from '@/stores/scenarii';
+import { VegetationIcons } from '@/utils/icons';
 
 interface Props {
   modelValue: Scenario;

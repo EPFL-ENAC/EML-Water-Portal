@@ -6,9 +6,9 @@ import type {
   GeoJsonProperties,
   Geometry,
 } from 'geojson';
-import { LayerManager, type FeatureSelectionCallback } from 'src/layers/models';
-import { fileStoreUrl } from 'src/boot/api';
-import type { State } from 'src/layers/models';
+import { LayerManager, type FeatureSelectionCallback } from '@/layers/models';
+import { fileStoreUrl } from '@/boot/api';
+import type { State } from '@/layers/models';
 
 const GEOJSON_URL = `${fileStoreUrl}/geojson/bv.geojson`;
 
@@ -118,6 +118,6 @@ export class BVLayerManager extends LayerManager {
       ...this.data,
       features: updatedFeatures,
     } as GeoJSON;
-    (map.getSource(this.getId()) as GeoJSONSource).setData(updatedData);
+    void (map.getSource(this.getId()) as GeoJSONSource).setData(updatedData);
   }
 }

@@ -43,11 +43,11 @@
 </template>
 
 <script setup lang="ts">
-import TimeRangeDialog from 'src/components/charts/TimeRangeDialog.vue';
+import TimeRangeDialog from '@/components/charts/TimeRangeDialog.vue';
 import noUiSlider from 'nouislider';
 import { PipsMode, type API as SliderAPI } from 'nouislider';
 import 'nouislider/dist/nouislider.css';
-import { DateRangeOptions } from 'src/utils/options';
+import { DateRangeOptions } from '@/utils/options';
 
 const { t } = useI18n();
 const measuresStore = useMeasuresStore();

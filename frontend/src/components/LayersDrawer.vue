@@ -129,8 +129,8 @@
 </template>
 
 <script setup lang="ts">
-import type { Scenario } from 'src/stores/scenarii';
-import { SensorSpecs } from 'src/utils/options';
+import type { Scenario } from '@/stores/scenarii';
+import { SensorSpecs } from '@/utils/options';
 
 const { t } = useI18n();
 const mapStore = useMapStore();

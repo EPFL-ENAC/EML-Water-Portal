@@ -1,5 +1,5 @@
-import type { Datasets, SensorData } from 'src/models';
-import { api } from 'src/boot/api';
+import type { Datasets, SensorData } from '@/models';
+import { api } from '@/boot/api';
 import { roundToNearestHours, addDays } from 'date-fns';
 
 const DOWNLOAD_ATTEMPTS = 3; // Number of attempts to download sensor data

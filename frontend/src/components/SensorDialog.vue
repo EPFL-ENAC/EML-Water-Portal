@@ -77,9 +77,9 @@
 
 <script setup lang="ts">
 import { useQuasar } from 'quasar';
-import { MeasureOptions, SensorSpecs } from 'src/utils/options';
-import { getLabel } from 'src/utils/misc';
-import { type SensorInfo } from 'src/models';
+import { MeasureOptions, SensorSpecs } from '@/utils/options';
+import { getLabel } from '@/utils/misc';
+import { type SensorInfo } from '@/models';
 
 interface Props {
   modelValue: boolean;

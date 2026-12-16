@@ -13,7 +13,7 @@
 const { t } = useI18n();
 import { ref, onMounted, computed, watch } from 'vue'
 import * as echarts from 'echarts'
-import { getSensorFamilyColorGradient } from 'src/utils/options'
+import { getSensorFamilyColorGradient } from '@/utils/options'
 
 const HISTORICAL_DATA_POINT_COUNT = 500
 const DEFAULT_WATERSHED = "swisstech01"

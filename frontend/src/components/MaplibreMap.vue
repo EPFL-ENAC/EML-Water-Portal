@@ -21,9 +21,14 @@ import {
   type MapMouseEvent,
   NavigationControl,
   ScaleControl,
+  setWorkerUrl,
   type StyleSpecification,
 } from 'maplibre-gl';
-import { DivControl } from 'src/utils/control';
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+import { DivControl } from '@/utils/control';
+
+// maplibre-gl 6 loads its worker from a file next to its own module, which the build moves.
+setWorkerUrl(workerUrl);
 
 interface Props {
   styleSpec?: string | StyleSpecification | undefined;
@@ -39,7 +44,7 @@ const props = withDefaults(defineProps<Props>(), {
   zoom: 12,
   attribution: '',
   minZoom: 0,
-  maxZoom: 0,
+  maxZoom: 22,
   position: false,
 });
 
@@ -75,7 +80,7 @@ onMounted(() => {
   );
 
   map.on('click', (event: MapMouseEvent) => {
-    emit('map:click', event, map as Map);
+    emit('map:click', event, map);
   });
 
   if (props.position === true || props.position === 'true') {
@@ -94,7 +99,7 @@ onMounted(() => {
   }
 
   void map.once('load', () => {
-    emit('map:loaded', map as Map);
+    emit('map:loaded', map);
     loading.value = false;
   });
 });

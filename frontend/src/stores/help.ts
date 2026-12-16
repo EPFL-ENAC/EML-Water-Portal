@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 import Papa from 'papaparse'
-import { type SensorInfo } from 'src/models';
+import { type SensorInfo } from '@/models';
 
 interface SensorInfoCSV {
   sensor: string

@@ -145,16 +145,16 @@
 <script setup lang="ts">
 import { useQuasar } from 'quasar';
 import type { Map } from 'maplibre-gl';
-import MaplibreMap from 'src/components/MaplibreMap.vue';
-import TimeseriesChart from 'src/components/charts/TimeseriesChart.vue';
-import ScenariiDialog from 'src/components/ScenariiDialog.vue';
-import SensorDialog from 'src/components/SensorDialog.vue';
+import MaplibreMap from '@/components/MaplibreMap.vue';
+import TimeseriesChart from '@/components/charts/TimeseriesChart.vue';
+import ScenariiDialog from '@/components/ScenariiDialog.vue';
+import SensorDialog from '@/components/SensorDialog.vue';
 import {
   type MeasureOption,
   MeasureOptions,
   SensorSpecs,
-} from 'src/utils/options';
-import { getLabel } from 'src/utils/misc';
+} from '@/utils/options';
+import { getLabel } from '@/utils/misc';
 const { locale } = useI18n();
 
 const { t } = useI18n();

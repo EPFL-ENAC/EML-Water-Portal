@@ -150,13 +150,12 @@
 
 <script setup lang="ts">
 import { Cookies, useQuasar } from 'quasar'
-import IntroductionEnMd from 'src/assets/introduction-en.md';
-import IntroductionFrMd from 'src/assets/introduction-fr.md';
-import essentialLinks from 'src/assets/links.json';
-import EssentialLink from 'src/components/EssentialLink.vue';
-import SimpleDialog from 'src/components/SimpleDialog.vue';
-import type { Settings } from 'src/stores/settings';
-import { locales } from 'boot/i18n'
+import IntroductionEnMd from '@/assets/introduction-en.md';
+import IntroductionFrMd from '@/assets/introduction-fr.md';
+import essentialLinks from '@/assets/links.json';
+import EssentialLink from '@/components/EssentialLink.vue';
+import SimpleDialog from '@/components/SimpleDialog.vue';
+import { locales } from '@/boot/i18n'
 
 interface Props {
   noMenu?: boolean;
@@ -186,7 +185,7 @@ const localeOptions = computed(() => {
 onMounted(() => {
   if (!settingsStore.settings?.intro_shown) {
     showIntro.value = true;
-    settingsStore.saveSettings({ intro_shown: true } as Settings);
+    settingsStore.saveSettings({ intro_shown: true });
   }
 });
 

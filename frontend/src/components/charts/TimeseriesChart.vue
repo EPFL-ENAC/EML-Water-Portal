@@ -31,10 +31,10 @@
 </template>
 
 <script setup lang="ts">
-import type { ScenarioData, SensorData } from 'src/models';
-import { SensorSpecs } from 'src/utils/options';
+import type { ScenarioData, SensorData } from '@/models';
+import { SensorSpecs } from '@/utils/options';
 import ECharts from 'vue-echarts';
-import type { EChartsOption, ECElementEvent, SeriesOption } from 'echarts';
+import type { EChartsOption, Payload, SeriesOption } from 'echarts';
 import { use } from 'echarts/core';
 import { LineChart } from 'echarts/charts';
 import { CanvasRenderer } from 'echarts/renderers';
@@ -78,9 +78,10 @@ const props = withDefaults(defineProps<Props>(), {
 
 const { t } = useI18n();
 
-const onDataZoomChange = (e: ECElementEvent) => {
-  if (!e.batch || !timeseriesStore.timeRange) return;
-  const { startValue, endValue } = e.batch[0];
+const onDataZoomChange = (e: Payload) => {
+  const item = e.batch?.[0];
+  if (!item || !timeseriesStore.timeRange) return;
+  const { startValue, endValue } = item;
 
   // Update only if there is an actual change to avoid unnecessary store updates
   const newStartDate = new Date(startValue);
@@ -96,7 +97,7 @@ const onDataZoomChange = (e: ECElementEvent) => {
 };
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-const onRestore = (e: ECElementEvent) => {
+const onRestore = (e: Payload) => {
   // Reset to full time range
   timeseriesStore.lastUpdatedChartID = props.measure;
   timeseriesStore.timeRange = [timeseriesStore.MIN_DATE, timeseriesStore.MAX_DATE];
@@ -179,16 +180,16 @@ function initChartOptions() {
   }
 }
 
-const onHighlight = (e: ECElementEvent) => {
+const onHighlight = (e: Payload) => {
   if (!props.stacked) {
     return;
   }
   let seriesIndex = -1;
   let dataIndex = -1;
-  for (let i = 0; i < e.batch.length; i++) {
-    if (e.batch[i].dataIndex >= 0) {
-      seriesIndex = e.batch[i].seriesIndex;
-      dataIndex = e.batch[i].dataIndex;
+  for (const item of e.batch ?? []) {
+    if (item.dataIndex >= 0) {
+      seriesIndex = item.seriesIndex;
+      dataIndex = item.dataIndex;
       break;
     }
   }

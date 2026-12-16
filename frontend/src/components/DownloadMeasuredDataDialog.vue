@@ -36,11 +36,11 @@
 
 <script setup lang="ts">
 import { useQuasar } from 'quasar';
-import type { SensorData, Vector } from 'src/models';
+import type { SensorData, Vector } from '@/models';
 import {
   MeasureOptions,
   SensorSpecs,
-} from 'src/utils/options';
+} from '@/utils/options';
 import Papa from 'papaparse';
 import JSZip from "jszip";
 

@@ -1,6 +1,6 @@
-import { api } from 'src/boot/api';
+import { api } from '@/boot/api';
 import { defineStore } from 'pinia';
-import type { DesignData } from 'src/models';
+import type { DesignData } from '@/models';
 
 export const useDesignStore = defineStore('design', () => {
   const designData = ref<Record<string, DesignData>>({});

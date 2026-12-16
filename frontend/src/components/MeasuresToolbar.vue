@@ -80,9 +80,9 @@
 </template>
 
 <script setup lang="ts">
-import TimeRangeSlider from 'src/components/charts/TimeRangeSlider.vue';
-import DownloadMeasuredDataDialog from 'src/components/DownloadMeasuredDataDialog.vue';
-import DownloadModeledDataDialog from 'src/components/DownloadModeledDataDialog.vue';
+import TimeRangeSlider from '@/components/charts/TimeRangeSlider.vue';
+import DownloadMeasuredDataDialog from '@/components/DownloadMeasuredDataDialog.vue';
+import DownloadModeledDataDialog from '@/components/DownloadModeledDataDialog.vue';
 
 const { t } = useI18n();
 const measuresStore = useMeasuresStore();

@@ -1,7 +1,7 @@
 import { type Map } from 'maplibre-gl';
 import type { FeatureCollection } from 'geojson';
-import { LayerManager } from 'src/layers/models';
-import { fileStoreUrl } from 'src/boot/api';
+import { LayerManager } from '@/layers/models';
+import { fileStoreUrl } from '@/boot/api';
 
 const GEOJSON_URL = `${fileStoreUrl}/geojson/river.geojson`;
 

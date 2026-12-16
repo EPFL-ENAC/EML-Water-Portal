@@ -128,10 +128,10 @@
 
 <script setup lang="ts">
 import { useQuasar } from 'quasar';
-import type { Scenario } from 'src/stores/scenarii';
-import ScenarioDialog from 'src/components/ScenarioDialog.vue';
-import DesignTab from 'src/components/DesignTab.vue';
-import { VegetationIcons } from 'src/utils/icons';
+import type { Scenario } from '@/stores/scenarii';
+import ScenarioDialog from '@/components/ScenarioDialog.vue';
+import DesignTab from '@/components/DesignTab.vue';
+import { VegetationIcons } from '@/utils/icons';
 
 interface Props {
   modelValue: boolean;

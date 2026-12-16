@@ -1,13 +1,13 @@
 import { defineStore } from 'pinia';
-import { BVLayerManager } from 'src/layers/bv';
-import { RiverLayerManager } from 'src/layers/river';
-import { ConduiteECLayerManager } from 'src/layers/conduite_ec';
-import { ConduitePrincipaleECLayerManager } from 'src/layers/conduite_principale_ec';
-import { DebitVHVLayerManager } from 'src/layers/debit_vhv';
-import { RejetsECLayerManager } from 'src/layers/rejets_ec';
-import { RejetsEULayerManager } from 'src/layers/rejets_eu';
-import { MeteoLayerManager } from 'src/layers/meteo';
-import { SensorsLayerManager } from 'src/layers/sensors';
+import { BVLayerManager } from '@/layers/bv';
+import { RiverLayerManager } from '@/layers/river';
+import { ConduiteECLayerManager } from '@/layers/conduite_ec';
+import { ConduitePrincipaleECLayerManager } from '@/layers/conduite_principale_ec';
+import { DebitVHVLayerManager } from '@/layers/debit_vhv';
+import { RejetsECLayerManager } from '@/layers/rejets_ec';
+import { RejetsEULayerManager } from '@/layers/rejets_eu';
+import { MeteoLayerManager } from '@/layers/meteo';
+import { SensorsLayerManager } from '@/layers/sensors';
 import type { Map, MapGeoJSONFeature } from 'maplibre-gl';
 
 export type LayerSelection = {
