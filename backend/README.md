@@ -16,21 +16,7 @@ make redis-stop
 
 ## How to run
 
-Create a file .env and put all s3 credential here
-```
-.env
-```
-s3 credentials 
-
-```
-S3_ACCESS_KEY_ID=
-S3_SECRET_ACCESS_KEY=
-S3_REGION = 
-S3_BUCKET = 
-S3_PATH_PREFIX = 
-
-```
-
+Copy `.env.example` from the repository root to `.env` in the same folder, and fill in the InfluxDB and S3 settings (`make run` reads `../.env`).
 
 Run Locally
 ```
