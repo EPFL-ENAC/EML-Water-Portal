@@ -25,7 +25,7 @@ influxdb-client = "^1.47.0"
 python-multipart = ">=0.0.30"
 enacit4r-files = {git = "https://github.com/EPFL-ENAC/enacit4r-files", rev = "1.5.0"}
 setuptools = ">=84.1.0"
-eml-urban-hydro-model = {git = "https://github.com/EPFL-ENAC/EML-urban-hydro-model.git", rev = "v0.1.4"}
+eml-urban-hydro-model = {git = "https://github.com/EPFL-ENAC/EML-urban-hydro-model.git", rev = "v0.1.5"}
 
 
 [build-system]
