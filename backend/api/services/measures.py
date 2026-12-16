@@ -1,10 +1,10 @@
 import datetime
 import io
 import json
+from importlib.resources import files
 
 import numpy as np
 import pandas as pd
-import pkg_resources
 from api.cache import redis
 from api.config import config
 from api.models.measures import (
@@ -31,10 +31,7 @@ class MeasuresService:
         Returns:
             Datasets: The datasets description
         """
-        data_file_path = pkg_resources.resource_filename(
-            "api", "data/datasets.json"
-        )
-        with open(data_file_path) as f:
+        with files("api").joinpath("data/datasets.json").open() as f:
             datasets_dict = json.load(f)
             return Datasets(**datasets_dict)
         return Datasets()
