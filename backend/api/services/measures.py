@@ -1,3 +1,4 @@
+import asyncio
 import datetime
 import io
 import json
@@ -22,6 +23,10 @@ from fastapi.logger import logger
 lock = redis.lock("s3_measures", timeout=10)
 
 START_DATETIME = datetime.datetime(2024, 4, 8)
+
+# One task per InfluxDB query in flight: concurrent misses share its result
+# or its error, and the entry is dropped once it is done.
+_inflight: dict[str, asyncio.Task] = {}
 
 
 class MeasuresService:
@@ -212,54 +217,26 @@ class MeasuresService:
         if cache_key == "":
             logger.info("Empty query string, returning empty SensorData")
             return SensorData(name=sensor.name, vectors=[])
-        # Check if the query result is cached
+        # Check if the query result is cached. On a miss, one request per
+        # pod queries InfluxDB, in a thread so the event loop keeps serving.
         content = await redis.get(cache_key)
-        vectors = []
         if not content:
-            logger.info(
-                "Query result not found in cache, getting it from InfluxDB:"
-                f" {query.to_string()}"
-            )
-            time, value, measure = db_client.execute(
-                query.to_string(), sensor.db_spec.filters
-            )
-            # transpose long to wide format
-            df = pd.DataFrame(
-                {"timestamp": time, "value": value, "measure": measure}
-            )
-            # sort by timestamp, measure and value so that the duplicate with
-            # non value is kept
-            df = df.sort_values(
-                by=["timestamp", "measure", "value"],
-                key=lambda col: col.isnull(),
-            )
-            df = df.drop_duplicates(subset=["timestamp", "measure"])
-            df = df.pivot(index="timestamp", columns="measure", values="value")
-            df = df.reset_index()
-            df = df.replace({np.nan: None})
-            vectors = [
-                Vector(
-                    measure="timestamp",
-                    values=[
-                        t.strftime("%Y-%m-%d %H:%M:%S")
-                        for t in df["timestamp"].tolist()
-                    ],
-                ),
-            ]
-            for column in df.columns:
-                if column != "timestamp":
-                    vectors.append(
-                        Vector(measure=column, values=df[column].tolist())
-                    )
-            await redis.set(
-                cache_key,
-                json.dumps([vector.model_dump() for vector in vectors]),
-                ex=config.CACHE_SOURCE_EXPIRY,
-            )
-        else:
-            vectors = [
-                Vector(**vector_dict) for vector_dict in json.loads(content)
-            ]
+            task = _inflight.get(cache_key)
+            if task is None:
+                logger.info(
+                    "Query result not found in cache, getting it from"
+                    f" InfluxDB: {cache_key}"
+                )
+                task = asyncio.create_task(
+                    self.query_and_cache(cache_key, sensor.db_spec.filters)
+                )
+                _inflight[cache_key] = task
+                task.add_done_callback(
+                    lambda _: _inflight.pop(cache_key, None)
+                )
+            # shield: a cancelled request does not cancel the others' query
+            content = await asyncio.shield(task)
+        vectors = [Vector(**vector_dict) for vector_dict in json.loads(content)]
 
         if sensor.name == "C3":
             await self.rescale_precipitation(vectors)
@@ -268,6 +245,40 @@ class MeasuresService:
             vectors.append(await self.compute_flow(vectors))
 
         return SensorData(name=sensor.name, vectors=vectors)
+
+    def query_db(self, query_str: str, filters) -> str:
+        """Blocking: run the InfluxDB query and return the vectors as JSON."""
+        time, value, measure = db_client.execute(query_str, filters)
+        # transpose long to wide format
+        df = pd.DataFrame({"timestamp": time, "value": value, "measure": measure})
+        # sort by timestamp, measure and value so that the duplicate with
+        # non value is kept
+        df = df.sort_values(
+            by=["timestamp", "measure", "value"],
+            key=lambda col: col.isnull(),
+        )
+        df = df.drop_duplicates(subset=["timestamp", "measure"])
+        df = df.pivot(index="timestamp", columns="measure", values="value")
+        df = df.reset_index()
+        df = df.replace({np.nan: None})
+        vectors = [
+            Vector(
+                measure="timestamp",
+                values=[
+                    t.strftime("%Y-%m-%d %H:%M:%S")
+                    for t in df["timestamp"].tolist()
+                ],
+            ),
+        ]
+        for column in df.columns:
+            if column != "timestamp":
+                vectors.append(Vector(measure=column, values=df[column].tolist()))
+        return json.dumps([vector.model_dump() for vector in vectors])
+
+    async def query_and_cache(self, cache_key: str, filters) -> str:
+        content = await asyncio.to_thread(self.query_db, cache_key, filters)
+        await redis.set(cache_key, content, ex=config.CACHE_SOURCE_EXPIRY)
+        return content
 
     def to_resample(
         self, from_date: datetime.datetime, to_date: datetime.datetime
