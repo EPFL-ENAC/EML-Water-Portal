@@ -24,8 +24,9 @@ lock = redis.lock("s3_measures", timeout=10)
 
 START_DATETIME = datetime.datetime(2024, 4, 8)
 
-# One lock per InfluxDB query in flight, so concurrent misses query once.
-_inflight: dict[str, asyncio.Lock] = {}
+# One task per InfluxDB query in flight: concurrent misses share its result
+# or its error, and the entry is dropped once it is done.
+_inflight: dict[str, asyncio.Task] = {}
 
 
 class MeasuresService:
@@ -220,20 +221,21 @@ class MeasuresService:
         # pod queries InfluxDB, in a thread so the event loop keeps serving.
         content = await redis.get(cache_key)
         if not content:
-            async with _inflight.setdefault(cache_key, asyncio.Lock()):
-                content = await redis.get(cache_key)
-                if not content:
-                    logger.info(
-                        "Query result not found in cache, getting it from"
-                        f" InfluxDB: {cache_key}"
-                    )
-                    content = await asyncio.to_thread(
-                        self.query_db, cache_key, sensor.db_spec.filters
-                    )
-                    await redis.set(
-                        cache_key, content, ex=config.CACHE_SOURCE_EXPIRY
-                    )
-            _inflight.pop(cache_key, None)
+            task = _inflight.get(cache_key)
+            if task is None:
+                logger.info(
+                    "Query result not found in cache, getting it from"
+                    f" InfluxDB: {cache_key}"
+                )
+                task = asyncio.create_task(
+                    self.query_and_cache(cache_key, sensor.db_spec.filters)
+                )
+                _inflight[cache_key] = task
+                task.add_done_callback(
+                    lambda _: _inflight.pop(cache_key, None)
+                )
+            # shield: a cancelled request does not cancel the others' query
+            content = await asyncio.shield(task)
         vectors = [Vector(**vector_dict) for vector_dict in json.loads(content)]
 
         if sensor.name == "C3":
@@ -272,6 +274,11 @@ class MeasuresService:
             if column != "timestamp":
                 vectors.append(Vector(measure=column, values=df[column].tolist()))
         return json.dumps([vector.model_dump() for vector in vectors])
+
+    async def query_and_cache(self, cache_key: str, filters) -> str:
+        content = await asyncio.to_thread(self.query_db, cache_key, filters)
+        await redis.set(cache_key, content, ex=config.CACHE_SOURCE_EXPIRY)
+        return content
 
     def to_resample(
         self, from_date: datetime.datetime, to_date: datetime.datetime
