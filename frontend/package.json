@@ -17,7 +17,7 @@
     "@maplibre/maplibre-gl-geocoder": "^1.5.0",
     "@quasar/extras": "^1.16.11",
     "@types/geojson": "^7946.0.14",
-    "axios": "^1.7.2",
+    "axios": "^1.21.0",
     "date-fns": "^3.6.0",
     "javascript-color-gradient": "^2.5.0",
     "jszip": "^3.10.1",
